@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { Geist,IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider";
-import { ClerkProvider, Show, SignInButton, SignUpButton, UserButton } from '@clerk/nextjs'
-import {dark} from '@clerk/themes'
-import { ConvexClientProvider } from "@/components/ConvexClientProvider";
+import { Providers } from "@/components/providers";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -31,47 +28,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider 
-        appearance={{
-          theme: dark,
-        }}
-    >
+    
       <html lang="en" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
         <body
           className={`${inter.variable} ${plexMono.variable} antialiased`}
         >
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <ConvexClientProvider>
-
-              <header className="flex justify-end items-center p-4 gap-4 h-16">
-                <Show when="signed-out">
-                  <SignInButton />
-                  <SignUpButton>
-                    <button className="bg-purple-700 text-white rounded-full font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 cursor-pointer">
-                      Sign Up
-                    </button>
-                  </SignUpButton>
-                </Show>
-                <Show when="signed-in">
-                  <UserButton />
-                </Show>
-              </header>
-
-              
-              {children}
-
-            </ConvexClientProvider>
-            
-          </ThemeProvider>
-
           
+          <Providers>
+
+            {children} 
+            
+          </Providers>
+                  
         </body>
       </html>
-    </ClerkProvider>
+   
   );
 }
